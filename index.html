@@ -18,6 +18,7 @@
             <button class="control-btn" id="toggle-scientific">Scientific</button>
             <button class="control-btn" id="toggle-history">History</button>
             <button class="control-btn" id="toggle-theme">☀</button>
+            <button class="control-btn" id="toggle-info">ℹ</button>
         </div>
 
         <div class="display" id="display">0</div>
@@ -120,6 +121,63 @@
             </div>
 
             <button class="close-modal" id="close-converter">Close</button>
+        </div>
+    </div>
+
+    <!-- Info/Docs Modal -->
+    <div id="info-modal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Project Documentation</h2>
+                <button class="close-modal-icon" id="close-info">✕</button>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="sow">Statement of Work</button>
+                <button class="tab-btn" data-tab="specs">Tech Specs</button>
+            </div>
+
+            <div class="doc-content" id="doc-sow">
+                <h3>Project Objective</h3>
+                <p>To design and develop a web-based calculator application that replicates the premium user interface
+                    of the iOS Calculator while extending its functionality to include a scientific mode and a
+                    general-purpose unit converter.</p>
+
+                <h3>Scope of Work</h3>
+                <ul>
+                    <li><strong>Basic Calculator:</strong> iOS aesthetic, Dark/Light theme, Arithmetic logic.</li>
+                    <li><strong>Scientific Mode:</strong> Expandable UI, Trigonometry, Logs, Exponents.</li>
+                    <li><strong>Unit Converter:</strong> Overlay interface for Length, Mass, Temp, Speed.</li>
+                    <li><strong>History:</strong> Session-based logging and recall.</li>
+                </ul>
+
+                <h3>Deliverables</h3>
+                <p>Complete source code (HTML/CSS/JS), Documentation (README, Specs, SOW), and functional web
+                    deployment.</p>
+
+                <h3>Acceptance Criteria</h3>
+                <p>✅ UI matches iOS aesthetic. <br>✅ Math operations accurate. <br>✅ Scientific & Converter features
+                    functional. <br>✅ Cross-browser compatible.</p>
+            </div>
+
+            <div class="doc-content hidden" id="doc-specs">
+                <h3>Technical Specifications</h3>
+                <p><strong>Stack:</strong> HTML5, CSS3, Vanilla JavaScript (ES6+). Zero dependencies.</p>
+
+                <h3>Architecture (MVC)</h3>
+                <ul>
+                    <li><strong>View:</strong> HTML5/CSS3 with detailed Grid layouts and Glassmorphism effects.</li>
+                    <li><strong>Model:</strong> `Calculator` class for math state, `UnitConverter` for logic.</li>
+                    <li><strong>Controller:</strong> `app.js` bridging UI events to Logic classes.</li>
+                </ul>
+
+                <h3>Key Features Implementation</h3>
+                <ul>
+                    <li><strong>Sci-Mode:</strong> CSS dynamic expansion (`calc-width-sci`).</li>
+                    <li><strong>History:</strong> In-memory array of objects with callback hooks.</li>
+                    <li><strong>Theming:</strong> CSS Variables (`--ios-bg`, etc.) toggled via body class.</li>
+                </ul>
+            </div>
         </div>
     </div>
 

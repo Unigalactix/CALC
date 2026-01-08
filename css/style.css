@@ -386,3 +386,92 @@ body.light-theme .history-item {
 body.light-theme .history-item:hover {
     background: #E5E5E5;
 }
+
+/* Documentation Modal Tweaks */
+.modal-large {
+    max-width: 600px;
+    text-align: left;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.close-modal-icon {
+    background: none;
+    border: none;
+    color: var(--btn-light-gray);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 16px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    color: var(--btn-orange);
+    border-bottom: 2px solid var(--btn-orange);
+}
+
+.doc-content {
+    overflow-y: auto;
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.doc-content h3 {
+    color: var(--btn-orange);
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.doc-content ul {
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.doc-content p {
+    margin-bottom: 15px;
+}
+
+.doc-content.hidden {
+    display: none;
+}
+
+/* Light Theme tweaks for docs */
+body.light-theme .modal-content {
+    background: #FFFFFF;
+    color: black;
+}
+
+body.light-theme .doc-content h3 {
+    color: #FF9F0A;
+}
+
+body.light-theme select,
+body.light-theme input,
+body.light-theme .result-box {
+    background: #F2F2F2;
+    color: black;
+}

@@ -225,4 +225,35 @@ document.addEventListener('DOMContentLoaded', () => {
         isDarkTheme = !isDarkTheme;
         themeBtn.innerText = isDarkTheme ? '☀' : '☾';
     });
+
+
+    // Info/Docs Modal Logic
+    const infoBtn = document.getElementById('toggle-info');
+    const infoModal = document.getElementById('info-modal');
+    const closeInfo = document.getElementById('close-info');
+
+    infoBtn.addEventListener('click', () => infoModal.classList.add('visible'));
+    closeInfo.addEventListener('click', () => infoModal.classList.remove('visible'));
+
+    // Tabs Logic
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.doc-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // Reset
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.classList.add('hidden'));
+
+            // Activate
+            tab.classList.add('active');
+            const targetId = `doc-${tab.dataset.tab}`;
+            document.getElementById(targetId).classList.remove('hidden');
+        });
+    });
+
+    // Close modal when clicking outside
+    infoModal.addEventListener('click', (e) => {
+        if (e.target === infoModal) infoModal.classList.remove('visible');
+    });
 });

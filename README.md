@@ -1,5 +1,7 @@
 # iPhone-Like Scientific Calculator & Unit Converter
 
+**Live Demo:** [rajeshcalc.netlify.app](https://rajeshcalc.netlify.app)
+
 ## Overview
 This project is a high-fidelity web-based calculator that mimics the aesthetic and user experience of the native iOS Calculator. It extends the core functionality by integrating a **Scientific Mode** (accessible via a toggle) and a comprehensive **Unit Converter** for everyday conversions.
 
