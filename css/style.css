@@ -1,0 +1,388 @@
+:root {
+    --ios-bg: #000000;
+    --ios-text: #FFFFFF;
+    --btn-gray: #333333;
+    --btn-light-gray: #A5A5A5;
+    --btn-orange: #FF9F0A;
+    --gap-size: 14px;
+    --btn-size: 70px;
+    /* Sizing slightly down */
+    --calc-width-basic: calc((var(--btn-size) * 4) + (var(--gap-size) * 5));
+    --calc-width-sci: calc((var(--btn-size) * 8) + (var(--gap-size) * 6));
+    /* Expanded width */
+    --calc-radius: 40px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #2c2c2e;
+}
+
+/* Calculator Container */
+.calculator {
+    background-color: var(--ios-bg);
+    width: var(--calc-width-basic);
+    padding: 20px 0;
+    /* Padding handled by calc-body */
+    border-radius: var(--calc-radius);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8);
+    position: relative;
+    transition: width 0.3s ease, border-radius 0.3s ease;
+    overflow: hidden;
+}
+
+/* Expanded State */
+.calculator.expanded {
+    width: var(--calc-width-sci);
+    /* border-radius: 20px; Less radius when wide? Keep standard for now */
+}
+
+.controls-top {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 25px 10px 25px;
+}
+
+.control-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: var(--ios-text);
+    padding: 6px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.control-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.display {
+    width: 100%;
+    height: 100px;
+    color: var(--ios-text);
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    font-size: 70px;
+    font-weight: 300;
+    padding: 0 25px 10px 25px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.display::-webkit-scrollbar {
+    display: none;
+}
+
+/* Main flex wrapper for keypads */
+.calc-body {
+    display: flex;
+    padding: 10px;
+    gap: var(--gap-size);
+    justify-content: center;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap-size);
+}
+
+.scientific-keypad {
+    display: none;
+    /* Hidden by default */
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap-size);
+    /* In IOS sci mode, extra keys are on left. */
+}
+
+.calculator.expanded .scientific-keypad {
+    display: grid;
+}
+
+/* Buttons */
+.btn {
+    width: var(--btn-size);
+    height: var(--btn-size);
+    border-radius: 50%;
+    border: none;
+    font-size: 28px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: filter 0.2s, transform 0.1s;
+    user-select: none;
+    color: white;
+    /* default */
+}
+
+.btn:active {
+    filter: brightness(1.2);
+    transform: scale(0.95);
+}
+
+/* Colors */
+.btn.dark-gray {
+    background-color: var(--btn-gray);
+}
+
+.btn.light-gray {
+    background-color: var(--btn-light-gray);
+    color: black;
+}
+
+.btn.orange {
+    background-color: var(--btn-orange);
+    font-size: 34px;
+    padding-bottom: 4px;
+}
+
+.btn.orange:active {
+    filter: brightness(0.8);
+}
+
+/* Zero spans 2 columns */
+.btn.zero {
+    grid-column: span 2;
+    width: calc(var(--btn-size) * 2 + var(--gap-size));
+    border-radius: 40px;
+    justify-content: flex-start;
+    padding-left: 28px;
+}
+
+/* Scientific buttons smaller text */
+.f-btn {
+    background-color: #212121;
+    /* Slightly darker/different shade */
+    font-size: 20px;
+}
+
+/* Modal for Unit Converter */
+/* Modal for Unit Converter */
+.modal {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    /* Dark overlay */
+    backdrop-filter: blur(5px);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal.visible {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: #1c1c1e;
+    /* iOS Dark gray card */
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 320px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.modal h2 {
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.converter-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.converter-group label {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 5px;
+    margin-left: 5px;
+}
+
+.converter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.converter-row span {
+    font-size: 24px;
+    color: #666;
+}
+
+/* Inputs and Selects styling */
+select,
+input {
+    background: #2c2c2e;
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    width: 100%;
+    outline: none;
+}
+
+input {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.result-box {
+    background: #2c2c2e;
+    padding: 10px;
+    border-radius: 10px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--btn-orange);
+    overflow: hidden;
+}
+
+/* History Drawer */
+.drawer {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 100%;
+    background: #1c1c1e;
+    color: white;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 50;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+    border-top-right-radius: 40px;
+    /* Match calculator radius */
+    border-bottom-right-radius: 40px;
+}
+
+.drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.close-drawer {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.history-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-list::-webkit-scrollbar {
+    display: none;
+}
+
+.history-item {
+    background: #2c2c2e;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.history-item:hover {
+    background: #3a3a3c;
+}
+
+.history-eq {
+    font-size: 14px;
+    color: #a5a5a5;
+    margin-bottom: 4px;
+    word-break: break-all;
+}
+
+.history-res {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--btn-orange);
+    text-align: right;
+}
+
+.history-empty {
+    text-align: center;
+    color: #666;
+    margin-top: 50px;
+}
+
+.clear-history {
+    margin-top: 20px;
+    background: var(--btn-gray);
+    color: var(--btn-orange);
+    border: none;
+    padding: 12px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* Light Mode Drawer Tweaks */
+body.light-theme .drawer {
+    background: #F2F2F2;
+    color: black;
+    border-left: 1px solid #ccc;
+}
+
+body.light-theme .close-drawer {
+    color: black;
+}
+
+body.light-theme .history-item {
+    background: #FFFFFF;
+}
+
+body.light-theme .history-item:hover {
+    background: #E5E5E5;
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>iOS Calculator</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Ionicons for some icons if needed, or simple text -->
+</head>
+
+<body>
+
+    <div class="calculator" id="calculator">
+
+        <div class="controls-top">
+            <button class="control-btn" id="toggle-converter">Units</button>
+            <button class="control-btn" id="toggle-scientific">Scientific</button>
+            <button class="control-btn" id="toggle-history">History</button>
+            <button class="control-btn" id="toggle-theme">☀</button>
+        </div>
+
+        <div class="display" id="display">0</div>
+
+        <div class="calc-body">
+            <!-- Scientific Keypad (Hidden by default) -->
+            <div class="scientific-keypad" id="scientific-keypad">
+                <button class="btn dark-gray f-btn" data-func="sin">sin</button>
+                <button class="btn dark-gray f-btn" data-func="cos">cos</button>
+                <button class="btn dark-gray f-btn" data-func="tan">tan</button>
+                <button class="btn dark-gray f-btn" data-func="log">log</button>
+
+                <button class="btn dark-gray f-btn" data-func="ln">ln</button>
+                <button class="btn dark-gray f-btn" data-func="sqrt">√</button>
+                <button class="btn dark-gray f-btn" data-func="pow2">x²</button>
+                <button class="btn dark-gray f-btn" data-func="pow3">x³</button>
+
+                <button class="btn dark-gray f-btn" data-func="exp">eˣ</button>
+                <button class="btn dark-gray f-btn" data-func="abs">|x|</button>
+                <button class="btn dark-gray f-btn" data-func="pi">π</button>
+                <button class="btn dark-gray f-btn" data-func="e">e</button>
+
+                <button class="btn dark-gray f-btn" data-func="(">(</button>
+                <button class="btn dark-gray f-btn" data-func=")">)</button>
+                <button class="btn dark-gray f-btn" data-func="rand">Rad</button>
+                <button class="btn dark-gray f-btn" data-func="deg">Deg</button>
+            </div>
+
+            <!-- Standard Keypad -->
+            <div class="keypad">
+                <!-- Row 1 -->
+                <button class="btn light-gray" data-action="clear">AC</button>
+                <button class="btn light-gray" data-action="invert">+/-</button>
+                <button class="btn light-gray" data-action="percent">%</button>
+                <button class="btn orange" data-action="operator" data-op="/">÷</button>
+
+                <!-- Row 2 -->
+                <button class="btn dark-gray" data-num="7">7</button>
+                <button class="btn dark-gray" data-num="8">8</button>
+                <button class="btn dark-gray" data-num="9">9</button>
+                <button class="btn orange" data-action="operator" data-op="*">×</button>
+
+                <!-- Row 3 -->
+                <button class="btn dark-gray" data-num="4">4</button>
+                <button class="btn dark-gray" data-num="5">5</button>
+                <button class="btn dark-gray" data-num="6">6</button>
+                <button class="btn orange" data-action="operator" data-op="-">−</button>
+
+                <!-- Row 4 -->
+                <button class="btn dark-gray" data-num="1">1</button>
+                <button class="btn dark-gray" data-num="2">2</button>
+                <button class="btn dark-gray" data-num="3">3</button>
+                <button class="btn orange" data-action="operator" data-op="+">+</button>
+
+                <!-- Row 5 -->
+                <button class="btn dark-gray zero" data-num="0">0</button>
+                <button class="btn dark-gray" data-action="decimal">.</button>
+                <button class="btn orange" data-action="calculate">=</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- History Drawer -->
+    <div id="history-drawer" class="drawer">
+        <div class="drawer-header">
+            <h3>History</h3>
+            <button class="close-drawer" id="close-history">✕</button>
+        </div>
+        <div class="history-list" id="history-list">
+            <div class="history-empty">No history yet</div>
+        </div>
+        <button class="clear-history" id="clear-history">Clear History</button>
+    </div>
+
+    <!-- Unit Converter Modal -->
+    <div id="unit-converter" class="modal">
+        <div class="modal-content">
+            <h2>Unit Converter</h2>
+
+            <div class="converter-group">
+                <label>Category</label>
+                <select id="conv-category">
+                    <option value="length">Length</option>
+                    <option value="mass">Mass</option>
+                    <option value="temp">Temperature</option>
+                </select>
+            </div>
+
+            <div class="converter-row">
+                <div class="converter-group">
+                    <input type="number" id="conv-input" value="1" placeholder="Val">
+                    <select id="conv-from"></select>
+                </div>
+                <span>=</span>
+                <div class="converter-group">
+                    <div class="result-box" id="conv-result">...</div>
+                    <select id="conv-to"></select>
+                </div>
+            </div>
+
+            <button class="close-modal" id="close-converter">Close</button>
+        </div>
+    </div>
+
+    <script src="js/calculator.js"></script>
+    <script src="js/converter.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
